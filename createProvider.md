@@ -20,22 +20,22 @@ function createProvider(sources: Array<IContextManagerConstructor>): FunctionCom
 ```
 
 #### Parameters
-  - sources - array of context manager extending classes for provision
+- sources - array of context manager extending classes for provision
 
 #### Returns
-  - React component providing source context managers in a tree. Returned component supports initialState property
+- React component providing source context managers in a tree. Returned component supports initialState property
 
 #### Throws
-  - TypeError : decorator call parameter is not array type
-  - TypeError : array member is not extending ContextManager
+- TypeError : decorator call parameter is not array type
+- TypeError : array member is not extending ContextManager
 
 #### Notes
-  - Do not create in render functions
-  - Should be created once for every combination as constant reference
-  - Do not provide ContextManagers everywhere, few provision points are preferred
+- Do not create in render functions
+- Should be created once for every combination as constant reference
+- Do not provide ContextManagers everywhere, few provision points are preferred
 
 #### Usage
-For example, I want to provide context services somewhere with pre-calculated initial state:
+For example, if you want to provide context services somewhere with pre-calculated initial state:
 ```tsx
 // Create it as static value. Not inside rendering function.
 const RootProvider: FunctionComponent = createProvider([ AuthContextManager, MediaContextManager, SomeService ]);

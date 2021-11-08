@@ -18,6 +18,7 @@ Bound methods can be used without .bind calls or arrow functions usage. <br/>
 - Do not use with static methods
 
 #### Usage
+After decorating, all manager method references will be bound to class instance that owns callback reference.
 ```typescript
 class Service {
  
@@ -31,7 +32,7 @@ class Service {
 
 }
 ```
-
+Even afte losing "this" context, method still is bound to it.
 ```typescript
 const service: Service = new Service();
 const getValue: number = service.getValue // .bind(service) isn't needed.

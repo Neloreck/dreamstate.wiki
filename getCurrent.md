@@ -2,27 +2,28 @@
 Function
 
 #### About
-Utility to get currently provided service instance. <br/>
+Test utility to get currently provided service instance. <br/>
 Returns null if parameter class is not service or is not created.
 
 #### Call Signature
 ```typescript
-function getCurrent<T extends TContextManager>(serviceConstructor: T): InstanceType<T> | null;
+function getCurrent<T extends TAnyContextManagerConstructor>(ManagerClass: T, scope: IScopeContext): InstanceType<T> | null;
 ```
 
 #### Notes
-  - Helps to test context services in most cases
-  - Return value is optional - null if provision of requested service has not started
-  - Avoid circular references
-  - In most cases should be replaced by signal or query
+- Helps to test context services in most cases
+- Return value is optional - null if provision of requested service was not started
 
 #### Usage
-For example, I want get auth manager instance and call its public method:
+For example, I want to get auth manager instance in scope and test some method:
 
 ```typescript
-const authContextManager: AuthContextManager | null = getCurrent(AuthContextManager);
+const scope: ScopeContext = mockScope();
+const map: ManagerInstanceMap = mockManagers([ TestManager ], null, scope);
 
-if (authContextManager) {
-  authContextManager.logout();
-}
+expect(map.get(TestManager)).toBeInstanceOf(TestManager);
+expect(map.get(ExtendingManager)).toBeUndefined();
+
+expect(getCurrent(TestManager, scope)).toBeInstanceOf(TestManager);
+expect(getCurrent(ExtendingManager, scope)).toBeNull();
 ```

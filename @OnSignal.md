@@ -40,7 +40,7 @@ enum EGlobalSignal {
 ```
 
 ```typescript
-export class NetworkService extends ContextManager {
+export class NetworkManager extends ContextManager {
 
   public onConnectionStateChanged(connectionState: boolean): void {
     this.emitSignal({ type: "CONNECTION_STATE_CHANGE", data: connectionState });
@@ -51,14 +51,14 @@ export class NetworkService extends ContextManager {
 
 Current implementation of 'onConnectionStateChanged' emits signal when being called. Emitted signal contains type and current connection state information.
 <br/> <br/>
-Service that handles signal can look like this:
+Manager that handles signal can look like this:
 
 ```typescript
 type TConnectionStateSignal = SignalEvent<EGlobalSignal.CONNECTION_STATE_CHANGE, boolean>;
 ```
 
 ```typescript
-export class HandlerService extends ContextManager {
+export class HandlerManager extends ContextManager {
 
   @OnSignal(EGlobalSignal.CONNECTION_STATE_CHANGE)
   public onConnectionStateChanged(signalEvent: TConnectionStateSignal): string {
@@ -72,4 +72,4 @@ export class HandlerService extends ContextManager {
 }
 ```
 
-Every time something emits 'CONNECTION_STATE_CHANGE' event, HandlerService will react with strictly declared logic.
+Every time something emits 'CONNECTION_STATE_CHANGE' event, HandlerManager will react with strictly declared logic.

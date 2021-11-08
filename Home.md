@@ -1,5 +1,7 @@
 ## Documentation (4.0):
 
+##### [Why dreamstate?](https://github.com/Neloreck/dreamstate/wiki/Benefits)
+
 ##### [Scope](https://github.com/Neloreck/dreamstate/wiki/scope)
 - [ScopeContext](https://github.com/Neloreck/dreamstate/wiki/ScopeContext)
 - [ScopeProvider](https://github.com/Neloreck/dreamstate/wiki/ScopeProvider)
@@ -44,12 +46,13 @@ Size [report](https://bundlephobia.com/result?p=dreamstate).
 
 ## Support:
 - React 16.8+ (hooks) required. <br/>
-- Typescript preferred, javascript supported. <br/>
-- Tested in polyfilled ie_9-11 environment - main dependencies WeakMap and Promise.
+- Typescript / javascript. <br/>
 
 ## Examples
 - [all](https://github.com/Neloreck/dreamstate/tree/master/examples)
 - [simple app](https://github.com/Neloreck/dreamstate/tree/master/examples/simple_application)
+- [signals using app](https://github.com/Neloreck/dreamstate/tree/master/examples/signal_application)
+- [queries using app](https://github.com/Neloreck/dreamstate/tree/master/examples/query_application)
 
 ## Licence
 MIT

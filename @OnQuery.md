@@ -33,14 +33,17 @@ interface QueryRequest<D extends any = undefined, T extends TQueryType = TQueryT
 #### Notes
   - Should be used to mark some service getter methods as query handlers
   - Handlers can be both sync and async
-  - Queries should be regarded as getters without direct referencing
+  - Queries should be simple getters without side effects
 
 #### Usage
-If few services need some data that should not be observed, but is needed for one-time operation, queries can help. <br/>
-For example, my service has method that logs some important data.
+If few services need some data that should not be observed or handled by another class, but is needed for one-time operation, queries can help. <br/>
+<br/>
+As an example, some service has method that logs some important data.
 It is not important where it is placed and who handles it, only specific data is needed. <br/>
 
 ```typescript
+import { QueryResponse, ContextManager } from "dreamstate";
+
 export class LoggingService extends ContextManager {
 
   public logImportantData(): void {
@@ -59,9 +62,11 @@ export class LoggingService extends ContextManager {
 Current implementation of 'logImportantData' method tries to get some data, but it cannot guarantee if anyone will respond. <br/>
 @OnQuery decorated methods always return value packed in a 'QueryResponse' object.
 <br/> <br/>
-Service with important data that handles query can look like this:
+Manager with important data that handles query can look like this:
 
 ```typescript
+import { QueryRequest, OnQuery, ContextManager } from "dreamstate";
+
 export class ImportantDataService extends ContextManager {
 
   @OnQuery("IMPORTANT_DATA")
@@ -71,8 +76,26 @@ export class ImportantDataService extends ContextManager {
 
 }
 ```
+Or it could be event simple react component:
 
-So, if instance of ImportantDataService is provided by the moment when LoggingService needs some important data, it will respond on the query.
+```typescript
+import { QueryRequest, OnQuery, ContextManager, useScope, ScopeContext } from "dreamstate";
+// ...
+
+export function SomeComponent(): ReactElement {
+  const scope: ScopeContext = useScope();
+
+  useEffect(() => {
+    return scope.registerQueryProvider("IMPORTANT_DATA", () => {
+      return "Some important data.";  
+    })
+  }, []);
+  
+  return "Some label";
+}
+```
+
+So, if instance of ImportantDataService is provided (or component is rendered) by the moment when LoggingService needs some important data, it will respond on the query.
 
 ##### With parameters:
 Query parameters can be provided when sending query:
@@ -110,7 +133,7 @@ export class MultiplicationService extends ContextManager {
 ```
 
 ##### Async:
-If getter should not be sync, async alternative exists:
+If getter should be async, alternative would look as simple as sync one:
 
 ```typescript
 export class LoggingService extends ContextManager {

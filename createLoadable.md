@@ -23,9 +23,6 @@ interface Loadable<T, E = Error> {
 }
 ```
 
-#### Throws
- - Nothing.
-
 #### Notes
 - Do not assign mutable values manually, use asLoading, asReady, asFailed and asUpdated methods.
 - Do not re-assign loadable methods manually.
@@ -33,14 +30,14 @@ interface Loadable<T, E = Error> {
 - Dreamstate applies shallow comparison to NestedStore objects (methods called multiple times with same data will not trigger odd rendering).
 
 #### Usage
-For example, we should load something from api for our manager class:
+For example, if we should load something from api for manager class:
 
 ```typescript
 export interface IAuthContext {
   user: Loadable<string>;
 }
 
-export class AuthContextManager extends ContextManager<IAuthContext> {
+export class AuthManager extends ContextManager<IAuthContext> {
 
   public readonly context: IAuthContext = {
     user: createLoadable("anonymous")
