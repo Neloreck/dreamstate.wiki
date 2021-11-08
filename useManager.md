@@ -2,7 +2,7 @@
 Function.
 
 #### About
-Utility for functional consumption of ContextManagers. <br/>
+Utility for consumption of ContextManagers. <br/>
 
  - React hook
  - Same as React useContext (alias), but for ContextManager
