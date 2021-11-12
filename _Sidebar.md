@@ -28,6 +28,8 @@
 - [mockManagerWithScope](https://github.com/Neloreck/dreamstate/wiki/mockManagerWithScope)
 - [mockManagersInScope](https://github.com/Neloreck/dreamstate/wiki/mockManagersInScope)
 - [mockScopeProvider](https://github.com/Neloreck/dreamstate/wiki/mockScopeProvider)
+- [mockRegistry](https://github.com/Neloreck/dreamstate/wiki/mockRegistry)
+- [mockManagerInitialContext](https://github.com/Neloreck/dreamstate/wiki/mockManagerInitialContext)
 - [getCurrent](https://github.com/Neloreck/dreamstate/wiki/getCurrent)
 - [getReactConsumer](https://github.com/Neloreck/dreamstate/wiki/getReactConsumer)
 - [getReactProvider](https://github.com/Neloreck/dreamstate/wiki/getReactProvider)
