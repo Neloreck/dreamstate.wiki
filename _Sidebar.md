@@ -1,7 +1,7 @@
 ## Navigation:
-#### [Home](https://github.com/Neloreck/dreamstate/wiki/Home)
+##### [Home](https://github.com/Neloreck/dreamstate/wiki/Home)
 
-#### [Scope](https://github.com/Neloreck/dreamstate/wiki/scope)
+##### [Scope](https://github.com/Neloreck/dreamstate/wiki/scope)
 - [ScopeContext](https://github.com/Neloreck/dreamstate/wiki/ScopeContext)
 - [ScopeProvider](https://github.com/Neloreck/dreamstate/wiki/ScopeProvider)
 - [useScope](https://github.com/Neloreck/dreamstate/wiki/useScope)
